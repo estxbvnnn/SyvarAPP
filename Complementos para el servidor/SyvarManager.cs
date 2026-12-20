@@ -110,7 +110,7 @@ namespace Oxide.Plugins
             foreach (var p in BasePlayer.activePlayerList)
             {
                 if (p == null || !p.IsConnected) continue;
-                try { p.ClientRPCPlayer<string, int>(null, p, "GetPerformanceReport", "rcon", id); }
+                try { p.ClientRPC(RpcTarget.Player("GetPerformanceReport", p.Connection), "rcon", id); }
                 catch { }
             }
         }
